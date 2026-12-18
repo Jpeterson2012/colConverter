@@ -311,12 +311,12 @@ const DBZ = (theme) => {
     });    
 
     const iframeClasses = [
-        {class: ".giphy-embed-halloween", image: "autumn.gif"}, 
-        {class: ".giphy-embed-christmas", image: "winter4.gif"},
+        {class: ".giphy-embed-halloween", images: ["autumn.gif"]}, 
+        {class: ".giphy-embed-christmas", images: ["coffee.gif", "winter4.gif"]},
     ];    
 
     iframeClasses.forEach(fc => $$(fc.class).forEach(frame => {        
-        frame.style.display = (image === fc.image) ? '' : 'none';
+        frame.style.display = (fc.images.includes(image)) ? '' : 'none';
     }));
     
     const newPic = $('newButtonCont2');
