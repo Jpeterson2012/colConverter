@@ -1,38 +1,53 @@
-const themes = [
+const themeMetadata = [
+    {label: "Jay", image: "vegeta.jpg", mode: "ravens", contain: true},
+    {label: "fw", image: "fw.png"},
+    {label: "japan", image: "japan.gif"},
+    {label: "fall", image: "autumn.gif"},
+    {label: "vw", image: "vaporwave.gif"},
+    {label: "dusk", image: "dusk.gif"},
+    {label: "winter1", image: "coffee.gif", mode: "christmas"},
+    {label: "winter2", image: "winter.webp", mode: "christmas"},
+    {label: "8bit", image: "8bit.gif"},
+    {label: "trees", image: "trees.png"},
+    {label: "future", image: "future.jpg"},
+    {label: "island", image: "island.png"},
+    {label: "forest", image: "forest.jpg"},
+    {label: "halo3", image: "halo3.jpg"},
+    {label: "celeste", image: "celeste.avif"},
+    {label: "sunset", image: "vwsunset.gif"},
+    {label: "sunset2", image: "vwsunset2.jpg"},
+    {label: "spring", image: "spring.jpg"},
+    {label: "spring2", image: "spring2.jpg"},
+    {label: "bridge", image: "bridge.jpg"},
+    {label: "splash", image: "watersplash.png"},
+    {label: "beach", image: "beach.gif"},
+    {label: "pier", image: "sunset.jpg"},
+    {label: "fall2", image: "autumn.jpg"},
+    {label: "summer1", image: "summer1.jpg"},
+    {label: "summer2", image: "summer2.jpg"},
+    {label: "xbox", image: "xboxGreen.jpg"},
+    {label: "pstation", image: "playstation.png"},
+    {label: "nintendo", image: "nintendo.jpg"},
+    {label: "blackops", image: "blackops.jpg"},
+    {label: "Jay2", image: "ravens3.png", mode: "ravens"},
+    {label: "winter3", image: "winter3.gif", mode: "christmas"},
+    {label: "winter4", image: "winter4.gif", mode: "christmas"},
+    {label: "japan2", image: "japan2.gif"},
+];
+
+const ogThemes = [
     {id: "original", label: "Original", action: () => changeCol("black", "red", "original")},
     {id: "dark", label: "Dark", action: () => changeCol("black", "white", "dark")},
-    {id: "theme1", label: "Jay", image: "vegeta.jpg", mode: "ravens", contain: true},
-    {id: "theme2", label: "fw", image: "fw.png"},
-    {id: "theme3", label: "japan", image: "japan.gif"},
-    {id: "theme4", label: "fall", image: "autumn.gif"},
-    {id: "theme5", label: "vw", image: "vaporwave.gif"},
-    {id: "theme6", label: "dusk", image: "dusk.gif"},
-    {id: "theme7", label: "winter1", image: "coffee.gif", mode: "christmas"},
-    {id: "theme8", label: "winter2", image: "winter.webp", mode: "christmas"},
-    {id: "theme9", label: "8bit", image: "8bit.gif"},
-    {id: "theme10", label: "trees", image: "trees.png"},
-    {id: "theme11", label: "future", image: "future.jpg"},
-    {id: "theme12", label: "island", image: "island.png"},
-    {id: "theme13", label: "forest", image: "forest.jpg"},
-    {id: "theme14", label: "halo3", image: "halo3.jpg"},
-    {id: "theme15", label: "celeste", image: "celeste.avif"},
-    {id: "theme16", label: "sunset", image: "vwsunset.gif"},
-    {id: "theme17", label: "sunset2", image: "vwsunset2.jpg"},
-    {id: "theme18", label: "spring", image: "spring.jpg"},
-    {id: "theme19", label: "spring2", image: "spring2.jpg"},
-    {id: "theme20", label: "bridge", image: "bridge.jpg"},
-    {id: "theme21", label: "splash", image: "watersplash.png"},
-    {id: "theme22", label: "beach", image: "beach.gif"},
-    {id: "theme23", label: "pier", image: "sunset.jpg"},
-    {id: "theme24", label: "fall2", image: "autumn.jpg"},
-    {id: "theme25", label: "summer1", image: "summer1.jpg"},
-    {id: "theme26", label: "summer2", image: "summer2.jpg"},
-    {id: "theme27", label: "xbox", image: "xboxGreen.jpg"},
-    {id: "theme28", label: "pstation", image: "playstation.png"},
-    {id: "theme29", label: "nintendo", image: "nintendo.jpg"},
-    {id: "theme30", label: "blackops", image: "blackops.jpg"},
-    {id: "theme31", label: "Jay2", image: "ravens3.png"},
 ];
+
+const themes = themeMetadata.reduce((acc, meta, index) => {
+    acc.push({
+        id: `theme${index + 1}`,
+        ...meta,
+    });
+
+    return acc;
+}, ogThemes);
 
 const initialColorState = {
     boxBg: null,
@@ -293,13 +308,16 @@ const DBZ = (theme) => {
         backgroundColor: "black",
         backgroundRepeat: "no-repeat",
         backgroundPosition: "center center",
-    });
+    });    
 
-    const isAutumnGif = (image === 'autumn.gif');
+    const iframeClasses = [
+        {class: ".giphy-embed-halloween", image: "autumn.gif"}, 
+        {class: ".giphy-embed-christmas", image: "winter4.gif"},
+    ];    
 
-    $$("iframe").forEach(frame => {
-        frame.style.display = isAutumnGif ? '' : 'none';
-    });
+    iframeClasses.forEach(fc => $$(fc.class).forEach(frame => {        
+        frame.style.display = (image === fc.image) ? '' : 'none';
+    }));
     
     const newPic = $('newButtonCont2');
 
